@@ -31,6 +31,7 @@ public class ProgressManager : PersistentSingleton<ProgressManager>
 
     private void OnDestroy()
     {
+        base.OnDestroy();
         var gm = GameManager.Instance;
 
         if (gm != null)
@@ -61,4 +62,6 @@ public class ProgressManager : PersistentSingleton<ProgressManager>
         OnProgressUpdated?.Invoke(newProgress);
         
     }
+    
+    
 }

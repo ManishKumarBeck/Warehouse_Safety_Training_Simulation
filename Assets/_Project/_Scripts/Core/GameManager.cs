@@ -53,4 +53,14 @@ public class GameManager : PersistentSingleton<GameManager>
         CurrentState = GameState.Warehouse;
         LoadScene(WAREHOUSE_SCENE);
     }
+    
+    protected override void OnApplicationQuit()
+    {
+        base.OnApplicationQuit();
+    }
+    
+    private void OnDestroy()
+    {
+        base.OnDestroy();
+    }
 }

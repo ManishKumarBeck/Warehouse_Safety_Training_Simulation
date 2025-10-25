@@ -42,4 +42,17 @@ public class PersistentSingleton<T> : MonoBehaviour where T : Component
             Destroy(gameObject);
         }
     }
+    
+    protected virtual void OnApplicationQuit()
+    {
+        _instance = null;
+    }
+    
+    protected virtual void OnDestroy()
+    {
+        if (_instance == this)
+        {
+            _instance = null;
+        }
+    }
 }

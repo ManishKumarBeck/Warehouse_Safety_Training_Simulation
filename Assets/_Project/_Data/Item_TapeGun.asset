@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 728deabb107f534489027ad8e2140496, type: 3}
+  m_Name: Item_TapeGun
+  m_EditorClassIdentifier: 
+  itemName: Safety Tape
+  itemDescription: 
+  itemPrefab: {fileID: 2254467238783046913, guid: d917140203c047147978a363cbd5157c, type: 3}
+  narrationClip: {fileID: 0}
