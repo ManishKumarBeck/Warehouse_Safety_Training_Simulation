@@ -73,6 +73,8 @@ public class WarehouseManager : MonoBehaviour
             availableSpawns.RemoveAt(index);
 
             GameObject itemGO = Instantiate(itemData.itemPrefab, spawnPoint.position, spawnPoint.rotation);
+            
+            itemGO.transform.localScale *= 0.3f;
 
             var grabbable = itemGO.GetComponent<GrabbableItem>();
             if (grabbable == null)
@@ -126,5 +128,6 @@ public class WarehouseManager : MonoBehaviour
             Debug.LogWarning($"[{nameof(WarehouseManager)}] GameManager instance not found.");
 
         quizPanel.SetActive(true);
+        Cursor.lockState = CursorLockMode.None;
     }
 }

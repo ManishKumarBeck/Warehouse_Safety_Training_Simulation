@@ -15,4 +15,4 @@ MonoBehaviour:
   itemName: Safety Tape
   itemDescription: 
   itemPrefab: {fileID: 2254467238783046913, guid: d917140203c047147978a363cbd5157c, type: 3}
-  narrationClip: {fileID: 0}
+  narrationClip: {fileID: 8300000, guid: 69b18734d11f5f04b85091fbb5481da5, type: 3}

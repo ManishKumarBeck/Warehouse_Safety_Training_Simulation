@@ -15,4 +15,4 @@ MonoBehaviour:
   itemName: Safety Goggles
   itemDescription: 
   itemPrefab: {fileID: 7565755375827445598, guid: 1ffe834de9c41ef4185ad4809f2576a8, type: 3}
-  narrationClip: {fileID: 0}
+  narrationClip: {fileID: 8300000, guid: 40a304488cfbcd741bbfa27ae17c6363, type: 3}

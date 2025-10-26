@@ -15,4 +15,4 @@ MonoBehaviour:
   itemName: Safety Scanner
   itemDescription: 
   itemPrefab: {fileID: 2437005468201505950, guid: 228f7a3b23fae594facc8ddaf203f496, type: 3}
-  narrationClip: {fileID: 0}
+  narrationClip: {fileID: 8300000, guid: 7b59c2dc9b7835a44ab93cb3567dda2d, type: 3}

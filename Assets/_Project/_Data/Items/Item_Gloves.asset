@@ -15,4 +15,4 @@ MonoBehaviour:
   itemName: Safety Gloves
   itemDescription: 
   itemPrefab: {fileID: 5633612039817454731, guid: 9979fd6c1dc6fbf45a2f2b7fc773ab1c, type: 3}
-  narrationClip: {fileID: 0}
+  narrationClip: {fileID: 8300000, guid: 6debcd3813e35cb44a3fc45ab8f82ed5, type: 3}

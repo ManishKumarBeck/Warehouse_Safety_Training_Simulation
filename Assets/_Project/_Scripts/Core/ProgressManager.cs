@@ -4,6 +4,7 @@ using UnityEngine.Events;
 public class ProgressManager : PersistentSingleton<ProgressManager>
 {
     public UnityEvent<float> OnProgressUpdated = new UnityEvent<float>();
+    public float CurrentProgress { get; private set; } = 0f;
 
     //progress "checkpoints"
     private const float PROGRESS_START = 0.0f;
@@ -59,6 +60,7 @@ public class ProgressManager : PersistentSingleton<ProgressManager>
 
     private void UpdateProgress(float newProgress)
     {
+        CurrentProgress = newProgress;
         OnProgressUpdated?.Invoke(newProgress);
         
     }

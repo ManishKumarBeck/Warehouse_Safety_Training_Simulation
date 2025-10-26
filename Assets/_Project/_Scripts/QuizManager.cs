@@ -15,6 +15,7 @@ public class QuizManager : MonoBehaviour
 
     [Header("Quiz UI Elements")]
     [SerializeField] private TextMeshProUGUI questionText;
+    [SerializeField] private TextMeshProUGUI[] answerText;
     [SerializeField] private Button[] answerButtons = new Button[4];
 
     private int _currentQuestionIndex;
@@ -84,6 +85,11 @@ public class QuizManager : MonoBehaviour
         }
 
         questionText.text = q.questionText;
+
+        for (int i = 0; i < answerText.Length; i++)
+        {
+            answerText[i].text = q.answers[i].text;
+        }
 
         // Ensure we don't go out of bounds if answers < buttons
         int count = Mathf.Min(answerButtons.Length, q.answers.Length);

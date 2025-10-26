@@ -14,9 +14,13 @@ public class ProgressBarUI : MonoBehaviour
     private void Start()
     {
         var manager = ProgressManager.Instance;
-        if (manager != null)
+        if (ProgressManager.Instance != null)
         {
-            manager.OnProgressUpdated.AddListener(UpdateProgressBar);
+            
+            ProgressManager.Instance.OnProgressUpdated.AddListener(UpdateProgressBar);
+            
+            
+            UpdateProgressBar(ProgressManager.Instance.CurrentProgress);
         }
         else
         {
