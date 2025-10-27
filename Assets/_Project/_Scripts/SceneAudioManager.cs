@@ -13,11 +13,21 @@ public class SceneAudioManager : MonoBehaviour
     private void OnEnable()
     {
         InteractableItem.OnItemHovered += PlayNarration;
+        InspectionController.OnInspectionClosed += StopNarration;
     }
 
     private void OnDisable()
     {
         InteractableItem.OnItemHovered -= PlayNarration;
+        InspectionController.OnInspectionClosed -= StopNarration;
+    }
+
+    private void StopNarration()
+    {
+        if (_audioSource != null)
+        {
+            _audioSource.Stop();
+        }
     }
 
     private void PlayNarration(AudioClip clip)

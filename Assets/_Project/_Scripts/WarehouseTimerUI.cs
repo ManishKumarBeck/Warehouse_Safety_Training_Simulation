@@ -10,6 +10,11 @@ public class WarehouseTimerUI : MonoBehaviour
     [Header("UI")]
     [SerializeField] private TextMeshProUGUI timerText;
     [SerializeField] private GameObject timesUpPanel; // A panel to show on failure
+    
+    [Header("Avatar Guide")]
+    public AvatarGuide avatar; 
+    public AudioClip oneMinuteWarningClip;
+    private bool _oneMinuteWarningGiven = false;
 
     private float _timeRemaining;
     private bool _timerIsRunning = false;
@@ -35,6 +40,21 @@ public class WarehouseTimerUI : MonoBehaviour
             {
                 _timeRemaining -= Time.deltaTime;
                 DisplayTime(_timeRemaining);
+                
+                if (!_oneMinuteWarningGiven && _timeRemaining <= 60f)
+                {
+                    _oneMinuteWarningGiven = true;
+                    if (avatar != null && oneMinuteWarningClip != null)
+                    {
+                        if (avatar.isActiveAndEnabled == false)
+                        {
+                            avatar.enabled = true;
+                        }
+                        
+                        avatar.PlayInstruction(oneMinuteWarningClip);
+                    }
+                }
+                
             }
             else
             {

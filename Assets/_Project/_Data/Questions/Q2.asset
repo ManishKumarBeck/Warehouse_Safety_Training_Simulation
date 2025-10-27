@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ecad0aeb75fa4684dbb67e718eaa8584, type: 3}
   m_Name: Q2
   m_EditorClassIdentifier: 
-  questionText: sds
+  questionText: How many legs does a cat have?
   answers:
-  - text: a
+  - text: Two
     isCorrect: 0
-  - text: b
+  - text: Six
+    isCorrect: 0
+  - text: Four
     isCorrect: 1
-  - text: c
-    isCorrect: 0
-  - text: d
+  - text: Eight
     isCorrect: 0

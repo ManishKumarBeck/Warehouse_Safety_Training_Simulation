@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ecad0aeb75fa4684dbb67e718eaa8584, type: 3}
   m_Name: Q1
   m_EditorClassIdentifier: 
-  questionText: abc
+  questionText: What color is the sky on a clear day?
   answers:
-  - text: a
+  - text: Green
     isCorrect: 0
-  - text: b
+  - text: Blue
     isCorrect: 1
-  - text: c
+  - text: Red
     isCorrect: 0
-  - text: d
+  - text: Yellow
     isCorrect: 0

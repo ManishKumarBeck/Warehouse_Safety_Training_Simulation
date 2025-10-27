@@ -12,6 +12,14 @@ public class WarehouseManager : MonoBehaviour
     [Header("Scene References")]
     [SerializeField] private GameObject player;
     [SerializeField] private GameObject quizPanel;
+    
+    [Header("Avatar Guide")]
+    public AvatarGuide avatar; 
+    public AudioClip introInstruction;
+    public AudioClip firstItemInstruction;
+    public AudioClip secondItemInstruction;
+    public AudioClip thirdItemInstruction;
+    public AudioClip finalItemInstruction;
 
     private int _itemsCollected;
     private readonly HashSet<string> _collectedItemNames = new HashSet<string>();
@@ -28,6 +36,7 @@ public class WarehouseManager : MonoBehaviour
 
     void Start()
     {
+        Cursor.lockState = CursorLockMode.Locked;
         if (quizPanel == null)
         {
             Debug.LogError($"[{nameof(WarehouseManager)}] Quiz panel not assigned.");
@@ -36,6 +45,15 @@ public class WarehouseManager : MonoBehaviour
 
         quizPanel.SetActive(false);
         SpawnItems();
+        
+        if (avatar != null && introInstruction != null)
+        {
+            if (avatar.isActiveAndEnabled == false)
+            {
+                avatar.enabled = true;
+            }
+            avatar.PlayInstruction(introInstruction);
+        }
     }
 
     private void SpawnItems()
@@ -104,9 +122,31 @@ public class WarehouseManager : MonoBehaviour
         _collectedItemNames.Add(itemName);
         _itemsCollected++;
         Debug.Log($"Collected: {itemName}. Total: {_itemsCollected}");
+        
+        if (_itemsCollected == 1 && avatar != null && firstItemInstruction != null)
+        {
+            // This is the first item
+            avatar.PlayInstruction(firstItemInstruction);
+        }
+
+        if (_itemsCollected == 2 && avatar != null && finalItemInstruction != null)
+        {
+            avatar.PlayInstruction(secondItemInstruction);
+        }
+
+        if (_itemsCollected == 3 && avatar != null && thirdItemInstruction != null)
+        {
+            avatar.PlayInstruction(thirdItemInstruction);
+        }
 
         if (_itemsCollected >= itemsToCollect.Count)
         {
+            // This is the final item
+            if (avatar != null && finalItemInstruction != null)
+            {
+                avatar.PlayInstruction(finalItemInstruction);
+            }
+            
             CompleteTask();
         }
     }
