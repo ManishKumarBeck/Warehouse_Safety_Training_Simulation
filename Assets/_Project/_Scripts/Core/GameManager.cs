@@ -59,10 +59,7 @@ public class GameManager : PersistentSingleton<GameManager>
         base.OnApplicationQuit();
     }
 
-    public void QuitApplication()
-    {
-        Application.Quit();
-    }
+    
     
     private void OnDestroy()
     {

@@ -121,6 +121,7 @@ public class WarehouseManager : MonoBehaviour
 
         _collectedItemNames.Add(itemName);
         _itemsCollected++;
+        ProgressManager.Instance?.MarkStepComplete();
         Debug.Log($"Collected: {itemName}. Total: {_itemsCollected}");
         
         if (_itemsCollected == 1 && avatar != null && firstItemInstruction != null)
@@ -169,5 +170,10 @@ public class WarehouseManager : MonoBehaviour
 
         quizPanel.SetActive(true);
         Cursor.lockState = CursorLockMode.None;
+    }
+    
+    public void QuitApplication()
+    {
+        Application.Quit();
     }
 }

@@ -3,67 +3,29 @@ using UnityEngine.Events;
 
 public class ProgressManager : PersistentSingleton<ProgressManager>
 {
+    
+    [SerializeField] private int totalProgressSteps = 9;
+
     public UnityEvent<float> OnProgressUpdated = new UnityEvent<float>();
+
     public float CurrentProgress { get; private set; } = 0f;
 
-    //progress "checkpoints"
-    private const float PROGRESS_START = 0.0f;
-    private const float PROGRESS_CLASSROOM_COMPLETE = 0.33f;
-    private const float PROGRESS_WAREHOUSE_COMPLETE = 0.66f;
-    private const float PROGRESS_QUIZ_COMPLETE = 1.0f;
+    private int _currentProgressStep = 0;
 
-    private void Start()
+    public void MarkStepComplete()
     {
-        var gm = GameManager.Instance;
+        if (_currentProgressStep >= totalProgressSteps)
+            return;
 
-        if (gm != null)
-        {
-            gm.OnClassroomComplete.AddListener(HandleClassroomComplete);
-            gm.OnWarehouseTaskComplete.AddListener(HandleWarehouseComplete);
-            gm.OnQuizPassed.AddListener(HandleQuizPassed);
-        }
-        else
-        {
-            Debug.LogError("GameManager not found in scene!");
-        }
+        _currentProgressStep++;
 
-        UpdateProgress(PROGRESS_START);
-    }
-
-    private void OnDestroy()
-    {
-        base.OnDestroy();
-        var gm = GameManager.Instance;
-
-        if (gm != null)
-        {
-            gm.OnClassroomComplete.RemoveListener(HandleClassroomComplete);
-            gm.OnWarehouseTaskComplete.RemoveListener(HandleWarehouseComplete);
-            gm.OnQuizPassed.RemoveListener(HandleQuizPassed);
-        }
-    }
-
-    private void HandleClassroomComplete()
-    {
-        UpdateProgress(PROGRESS_CLASSROOM_COMPLETE);
-    }
-
-    private void HandleWarehouseComplete()
-    {
-        UpdateProgress(PROGRESS_WAREHOUSE_COMPLETE);
-    }
-
-    private void HandleQuizPassed()
-    {
-        UpdateProgress(PROGRESS_QUIZ_COMPLETE);
+        float newProgress = (float)_currentProgressStep / totalProgressSteps;
+        UpdateProgress(newProgress);
     }
 
     private void UpdateProgress(float newProgress)
     {
         CurrentProgress = newProgress;
-        OnProgressUpdated?.Invoke(newProgress);
-        
+        OnProgressUpdated.Invoke(CurrentProgress);
     }
-    
-    
 }

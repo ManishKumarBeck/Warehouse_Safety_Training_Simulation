@@ -89,6 +89,7 @@ public class ChecklistManager : MonoBehaviour
         {
             uiItem.SetStatus("Inspection Completed", Color.green);
             _itemsCompleted++;
+            ProgressManager.Instance?.MarkStepComplete();            
             CheckCompletion();
         }
     }

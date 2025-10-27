@@ -356,7 +356,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 600, y: 125.42}
+  m_SizeDelta: {x: 600, y: 124.37}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &148130246
 MonoBehaviour:
@@ -1291,7 +1291,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: -659.8512, y: 200}
-  m_SizeDelta: {x: -1319.702, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &396422188
 MonoBehaviour:
@@ -1305,7 +1305,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_HorizontalFit: 0
+  m_HorizontalFit: 2
   m_VerticalFit: 2
 --- !u!114 &396422189
 MonoBehaviour:
@@ -2011,6 +2011,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59a9bdd403f595b46a813c16fb04e827, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  totalProgressSteps: 8
   OnProgressUpdated:
     m_PersistentCalls:
       m_Calls: []
